@@ -1,0 +1,57 @@
+1. 專案總覽與背景 Prompt（開新對話時貼上）
+你現在是一位熟悉 Python 桌面應用開發的工程師。我正在維護一支單檔程式 bloodpressure_tracker.py（血壓記錄器），架構如下：
+
+技術棧：Python、Tkinter、SQLite（bp_records.db）、Pandas、Matplotlib（Agg 後端）。
+
+架構設計：資料層與介面層分離，偏好清楚、簡潔、易維護的寫法。
+
+核心功能：
+
+依 2022 年台灣高血壓學會及中華民國心臟學會指引分為 4 級（正常、高血壓前期、高血壓第一期、高血壓第二期），收縮壓與舒張壓取較嚴重者。
+
+支援新增／修改（同日同時段 upsert 覆蓋）、雙擊載入修改、Enter 快速儲存、刪除選取、輸入防呆驗證。
+
+依月份統計筆數、天數、整體與早晚平均、各等級筆數與最高日。
+
+產出並顯示折線圖（bp_chart_YYYY_MM.png，含 130/80、140/90 參考線與最高日標註）、匯出 utf-8-sig CSV。
+
+內建量測提醒視窗，以及一鍵產生／清除示範資料（透過 is_demo 旗標區隔）。
+
+已知留意點：
+
+on_save 覆蓋同日同時段紀錄時會將 is_demo 重設為 0，且無二次確認。
+
+折線圖 PNG 檔會留在程式目錄未自動清理。
+
+setup_chinese_font() 在匯入時直接修改全域 plt.rcParams。
+
+2. 產生 README.md 的 Prompt
+請根據 bloodpressure_tracker.py 幫我撰寫一份結構清晰、排版易讀的 README.md（繁體中文），內容須包含：
+
+專案簡介與功能特色
+
+環境需求與套件安裝指令
+
+執行方式與基本操作說明（含雙擊修改、Enter 儲存、示範資料功能）
+
+血壓分級依據說明
+
+資料存放與匯出檔案說明（SQLite、PNG、CSV）
+
+3. 設定 Git 版本控管與 .gitignore 的 Prompt
+請幫我為 bloodpressure_tracker.py 專案建立 Git 版本控管指引（Windows PowerShell / VS Code 終端機適用）：
+
+提供一份適用於 Python 的 .gitignore，需額外排除本機資料庫（bp_records.db*）、產出的折線圖（bp_chart_*.png）、匯出的 CSV 檔、虛擬環境與快取檔。
+
+列出 git init、分支命名為 main、git add、git commit 以及連結遠端儲存庫的指令。
+
+補充日常開發與避免誤推個人資料的注意事項。
+
+4. 後續優化／除錯用的延伸 Prompt（備用）
+請檢視 bloodpressure_tracker.py，針對以下問題提出最小改動的修正方案：
+
+儲存紀錄覆蓋既有資料前，加入確認提示，並妥善處理 is_demo 旗標。
+
+優化折線圖 PNG 暫存檔的管理（避免在專案目錄留下過多圖檔）。
+
+請保留原本「資料層與介面層分離」的結構與介面風格。
